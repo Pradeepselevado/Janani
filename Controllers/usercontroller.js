@@ -1,68 +1,67 @@
 const UserModel = require('../Models/usermodel')
 
-exports.getall = async(req,res)=>{
+exports.getall = async (req, res) => {
     const Users = await UserModel.find({})
-    if(!Users){
-            return res.json({'Message':'Requested user not found'})
-        }
-    return res.json({'Message':'Users found successfully',Users})
+    if (!Users) {
+        return res.json({ success:false,'Message': 'Requested user not found' })
+    }
+    return res.json({success:true, 'Message': 'Users found successfully', Users })
 }
-exports.create = async(req,res)=>{
-    try
-    {
-        const {username,password,phoneno} = req.body
-        const User = new UserModel({username,password,phoneno})
+exports.create = async (req, res) => {
+    try {
+        const { username, password, phoneno, email, gender } = req.body
+        const User = new UserModel({ username, password, phoneno, email, gender })
         await User.save()
-        return res.json({'Message':'User saved successfully', User})
+        return res.json({ success:true,'Message': 'User saved successfully', User })
     }
-    catch(err){
-        return res.json({'Message':'Something went wrong',Error:err.message})
+    catch (err) {
+        return res.json({ success:false,'Message': 'Something went wrong', Error: err.message })
     }
 }
 
-exports.getbyid = async(req,res)=>{
-    try
-    {
-        const {id} = req.body
+exports.getbyid = async (req, res) => {
+    try {
+        const { id } = req.body
         const User = await UserModel.findById(id)
-        if(!User){
-            return res.json({'Message':'Requested user not found'})
+        if (!User) {
+            return res.json({success:false, 'Message': 'Requested user not found' })
         }
-        return res.json({'Message':'User found successfully',User})
+        return res.json({ success:true,'Message': 'User found successfully', User })
     }
-    catch(err){
-        return res.json({'Message':'Something went wrong',Error:err.message})
+    catch (err) {
+        return res.json({success:false, 'Message': 'Something went wrong', Error: err.message })
     }
 }
 
-exports.update = async(req,res)=>{
-    try
-    {
-        const {id} = req.body
-        const {username,password,phoneno} = req.body
+exports.update = async (req, res) => {
+    try {
+        const { id } = req.body
+        const { username, password, phoneno } = req.body
         const updateObj = {}
-        if(username) updateObj.username = username
-        if(password) updateObj.password = password
-        if(phoneno) updateObj.phoneno = phoneno
-        const User = await UserModel.findByIdAndUpdate(id,updateObj,{new:true})
-        if(!User){
-            return res.json({'Message':'Requested user not found'})
+        if (username) updateObj.username = username
+        if (password) updateObj.password = password
+        if (phoneno) updateObj.phoneno = phoneno
+        if (email) updateObj.email = email
+        if (gender) updateObj.gender = gender
+        const User = await UserModel.findByIdAndUpdate(id, updateObj, { new: true })
+        if (!User) {
+            return res.json({ success:false,'Message': 'Requested user not found' })
         }
-        return res.json({'Message':'User updated successfully',User})
+        return res.json({ success:true,'Message': 'User updated successfully', User })
     }
-    catch(err){
-        return res.json({'Message':'Something went wrong',Error:err.message})
+    catch (err) {
+        return res.json({success:false, 'Message': 'Something went wrong', Error: err.message })
     }
 }
 
-exports.remove = async(req,res)=>{
-    try{
-        const {id} = req.body
+exports.remove = async (req, res) => {
+    try {
+        const { id } = req.body
         const User = await UserModel.findByIdAndDelete(id)
-        return res.json({'Message':'User deleted successfully',User})
+        return res.json({ success:true,'Message': 'User deleted successfully', User })
     }
-    catch(err){
-        return res.json({'Message':'Something went wrong',Error:err.message})
+    catch (err) {
+        return res.json({success:false, 'Message': 'Something went wrong', Error: err.message })
     }
 }
 
@@ -73,7 +72,7 @@ exports.signup = async (req, res) => {
         // check if user already exists
         const existingUser = await UserModel.findOne({ phoneno })
         if (existingUser) {
-            return res.json({ 'Message': 'User already exists' })
+            return res.json({success:false, 'Message': 'User already exists' })
         }
 
         // save new user
@@ -84,10 +83,10 @@ exports.signup = async (req, res) => {
         })
 
         await newUser.save()
-        return res.json({ 'Message': 'Signup successful', User: newUser })
+        return res.json({ success:true,'Message': 'Signup successful', User: newUser })
     }
     catch (err) {
-        return res.json({ 'Message': 'Something went wrong', Error: err.message })
+        return res.json({ success:false,'Message': 'Something went wrong', Error: err.message })
     }
 }
 
@@ -95,16 +94,23 @@ exports.login = async (req, res) => {
     try {
         const { phoneno, password } = req.body
 
-        // check user
-        const user = await UserModel.findOne({ phoneno, password })
-        if (!user) {
-            return res.json({ 'Message': 'Invalid phoneno or password' })
-        }
+        console.log(phoneno, password)
 
-        return res.json({ 'Message': 'Login successful', User: user })
+        // check user
+        const user = await UserModel.findOne({ phoneno,password })
+        console.log("user", user)
+        if (!user) {
+            return res.json({ success: false, 'Message': 'Invalid phoneno or password' })
+        }
+        // if (user.password !== password) {
+            
+        //     return res.json({ success: false, 'Message': 'Invalid phoneno or password' })
+        // }
+
+        return res.json({ success: true, 'Message': 'Login successful', User: user })
     }
     catch (err) {
-        return res.json({ 'Message': 'Something went wrong', Error: err.message })
+        return res.json({ success:false,'Message': 'Something went wrong', Error: err.message })
     }
 }
 
