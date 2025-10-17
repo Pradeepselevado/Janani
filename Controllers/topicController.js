@@ -10,7 +10,11 @@ module.exports.create = async (req, res) => {
         }
         const topic = new topicModal({ topicName, formula })
         await topic.save()
+<<<<<<< HEAD
         return res.json({ success: true, 'Message': 'Topic created successfully', topic:topic })
+=======
+        return res.json({ success: true, 'Message': 'Topic created successfully', topic })
+>>>>>>> ae8140e6cd1944bd568f6407935c142b10f88ec3
     }
     catch (err) {
         return res.json({ success: false, 'Message': 'Something went wrong', Error: err.message })
@@ -43,7 +47,10 @@ module.exports.getbyid = async (req, res) => {
         return res.json({ success: false, 'Message': 'Something went wrong', Error: err.message })
     }
 }
+<<<<<<< HEAD
 
+=======
+>>>>>>> ae8140e6cd1944bd568f6407935c142b10f88ec3
 module.exports.updateTopic = async (req, res) => {
     try {
         const { id } = req.body
